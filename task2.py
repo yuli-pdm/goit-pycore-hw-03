@@ -1,24 +1,45 @@
-import random
+"""
+Task 2.
+Generate a sorted list of unique random numbers for a lottery ticket.
+"""
 
-def get_numbers_ticket(min, max, quantity):
-    # 1️⃣ Перевірка коректності параметрів
-    if min < 1 or max > 1000:
+import random
+from typing import List
+
+
+def get_numbers_ticket(min_num: int, max_num: int, quantity: int) -> List[int]:
+    """
+    Generate a list of unique random numbers within a given range.
+
+    Args:
+        min_num (int): Minimum possible number (>= 1).
+        max_num (int): Maximum possible number (<= 1000).
+        quantity (int): Amount of numbers to generate.
+
+    Returns:
+        List[int]: Sorted list of unique random numbers.
+                   Returns empty list if parameters are invalid.
+    """
+    # Validate input parameters
+    if min_num < 1 or max_num > 1000:
         return []
 
     if quantity <= 0:
         return []
 
-    if quantity > (max - min + 1):
+    if quantity > (max_num - min_num + 1):
         return []
 
-    # 2️⃣ Генерація унікальних випадкових чисел
+    # Generate unique random numbers
     numbers = set()
 
     while len(numbers) < quantity:
-        numbers.add(random.randint(min, max))
+        numbers.add(random.randint(min_num, max_num))
 
-    # 3️⃣ Повертаємо відсортований список
     return sorted(numbers)
 
-lottery_numbers = get_numbers_ticket(1, 49, 6)
-print("Ваші лотерейні числа:", lottery_numbers)
+
+if __name__ == "__main__":
+    # Test example
+    lottery_numbers = get_numbers_ticket(1, 49, 6)
+    print("Ваші лотерейні числа:", lottery_numbers)
